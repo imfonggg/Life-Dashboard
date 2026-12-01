@@ -19,6 +19,7 @@ class User(Base):
     transactions = relationship("Transaction", back_populates="user")
     tasks = relationship("Task", back_populates="user")
     bill_files = relationship("BillFile", back_populates="user")
+    goals = relationship("Goal", back_populates="user")
 
 
 class Category(Base):
@@ -105,3 +106,16 @@ class Task(Base):
     is_completed = Column(Boolean, default=False)
 
     user = relationship("User", back_populates="tasks")
+
+class Goal(Base):
+    __tablename__ = "goals"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    title = Column(String, nullable=False)
+    description = Column(String, nullable=True)
+    target_date = Column(Date, nullable=True)
+    progress = Column(Integer, default=0)  # percentage of completion
+    status = Column(String, default="active")
+    created_at = Column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+    user = relationship("User", back_populates="goals")

@@ -10,6 +10,7 @@ import {
   IoIosNavigate,
   IoIosPerson,
   IoIosSettings,
+  IoIosTrophy,
 } from "react-icons/io";
 
 type NavLink = { title: string; href: string; icon: IconType };
@@ -19,6 +20,7 @@ const NAV_LINKS: NavLink[] = [
   { title: "Home", href: "/home", icon: IoIosHome },
   { title: "Bills & Budget", href: "/bills_budget", icon: IoIosCash },
   { title: "Tasks", href: "/tasks", icon: IoIosList },
+  { title: "Goals", href: "/goals", icon: IoIosTrophy},
   { title: "Climbs", href: "/climbs", icon: IoIosNavigate },
   { title: "Account", href: "/account", icon: IoIosPerson },
   { title: "Settings", href: "/settings", icon: IoIosSettings },

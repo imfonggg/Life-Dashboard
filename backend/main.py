@@ -5,6 +5,7 @@ Routes live in routers/, one file per area of the app:
   routers/money.py       transactions, bills, categories, budgets
   routers/bill_files.py  bill uploads and downloads
   routers/tasks.py       tasks
+  routers/goals.py       goals
 """
 import logging
 
@@ -12,7 +13,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import CORS_ORIGINS
-from routers import auth, bill_files, money, tasks
+from routers import auth, bill_files, money, tasks, goals
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -36,3 +37,4 @@ app.include_router(auth.router)
 app.include_router(money.router)
 app.include_router(bill_files.router)
 app.include_router(tasks.router)
+app.include_router(goals.router)
